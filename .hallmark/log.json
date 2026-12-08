@@ -1,0 +1,34 @@
+[
+ {
+  "shape": "Split Studio",
+  "theme": "blueprint",
+  "axes": "light/geometric-sans/neutral",
+  "hero": "Settled",
+  "nav": "balanced bar",
+  "footer": "colophon block",
+  "imagery": "project data",
+  "photos": [],
+  "entry": "name and Vigia diagram",
+  "fingerprint": {
+   "heading": "left",
+   "body": "split and ruled records",
+   "dividers": "keylines and alternate bands",
+   "buttons": "square ink fill",
+   "images": "project diagram",
+   "motion": "none"
+  },
+  "sections": [
+   "hero",
+   "about and experience",
+   "Vigia",
+   "skills",
+   "certification and education",
+   "contact"
+  ],
+  "signature": "Vigia server diagram",
+  "waived": [],
+  "prompt": "Portfólio pessoal em tons de cinza, com claro e escuro, para recrutadores de Cloud e DevOps.",
+  "date": "2026-12-08",
+  "mode": "build"
+ }
+]

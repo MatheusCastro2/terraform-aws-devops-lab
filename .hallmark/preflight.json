@@ -1,0 +1,10 @@
+{
+  "scanned": "2026-12-08",
+  "findings": {
+    "framework": "New static site, no existing web files",
+    "material": "Supplied DevOps résumé, including contact links and the Vigia project",
+    "audience": "Cloud and DevOps recruiters"
+  },
+  "preserve": ["Résumé facts and confirmed contact links"],
+  "introduce": ["Blueprint whiteprint in neutral tones", "Light and dark modes", "Vigia server diagram"]
+}

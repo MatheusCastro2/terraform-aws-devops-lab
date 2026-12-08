@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfólio de Matheus Nere de Castro. Infraestrutura Cloud e DevOps, experiência com AWS e Linux, e o projeto Vigia.">
+  <title>Matheus Nere de Castro | Cloud &amp; DevOps</title>
+  <script>
+    try {
+      const mode = localStorage.getItem('portfolio-theme');
+      if (mode === 'light' || mode === 'dark') document.documentElement.dataset.mode = mode;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Matheus Castro, início">
+        <span class="brand-mark" aria-hidden="true">MC</span>
+        <span>Matheus Castro</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projeto</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#certificacoes">Certificações</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-pressed="false" hidden>
+        <span class="theme-icon" aria-hidden="true"></span>
+        <span>Modo escuro</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero container" id="inicio" aria-labelledby="nome">
+      <div class="intro-copy">
+        <h1 id="nome">Matheus Nere<br>de Castro</h1>
+        <p>Infraestrutura Cloud &amp; DevOps com AWS, Linux e automação.</p>
+        <div class="hero-actions">
+          <a class="button" href="#projetos">Conheça o Vigia</a>
+          <a class="text-link" href="#contato">Entre em contato</a>
+        </div>
+      </div>
+
+      <figure class="project-plate">
+        <figcaption class="plate-header">
+          <span>Vigia</span>
+          <span>Observabilidade sem agentes</span>
+        </figcaption>
+        <div class="plate-body">
+          <div class="plate-count">
+            <span class="plate-number">16</span>
+            <span>servidores consultados</span>
+          </div>
+          <div class="server-stack" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="plate-footer">
+          <span>Coleta via SSH</span>
+          <span>Linux e PostgreSQL</span>
+        </div>
+      </figure>
+    </section>
+
+    <section class="section-band" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="section-layout container">
+        <h2 id="sobre-titulo">Sobre mim</h2>
+        <div class="about-content">
+          <p class="section-intro">Sou graduando em Ciência da Computação no CEUB. Trabalho com infraestrutura em produção e busco uma vaga júnior em Cloud ou DevOps.</p>
+          <article class="experience">
+            <div class="record-head">
+              <div>
+                <h3>Sempre Tecnologia</h3>
+                <p>Estagiário em Infraestrutura Cloud &amp; DevOps</p>
+              </div>
+              <p class="record-meta">Desde <time datetime="2026-03">março de 2026</time></p>
+            </div>
+            <ul class="ruled-list">
+              <li>Servidores Linux, análise de logs e operação de EC2, S3 e Route 53.</li>
+              <li>Pipelines para clonar, anonimizar e restaurar bases PostgreSQL.</li>
+              <li>Alertas com Grafana Cloud e Prometheus. Automação com Bash e SQL.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section-layout" id="projetos" aria-labelledby="projeto-titulo">
+      <div>
+        <h2 id="projeto-titulo">Vigia</h2>
+        <p class="section-intro project-intro">Diagnóstico assistido por IA.</p>
+      </div>
+      <div class="project-detail">
+        <p class="section-intro">Aplicação Python para consultar servidores Linux e instâncias PostgreSQL via SSH.</p>
+        <dl class="technical-record">
+          <div><dt>Coleta assíncrona</dt><dd>FastAPI, asyncio e AsyncSSH</dd></div>
+          <div><dt>Operação</dt><dd>Alertas, histórico de incidentes e painel WebSocket</dd></div>
+          <div><dt>Diagnóstico</dt><dd>API da OpenAI com tratamento de dados sensíveis</dd></div>
+        </dl>
+        <p class="record-meta">Uso interno por uma semana, suspenso pelo custo da API.</p>
+      </div>
+    </section>
+
+    <section class="section-band" id="habilidades" aria-labelledby="habilidades-titulo">
+      <div class="section-layout container">
+        <h2 id="habilidades-titulo">Habilidades</h2>
+        <dl class="technical-record skills-record">
+          <div><dt>Cloud</dt><dd>EC2, S3, Route 53, snapshots, VPC e IAM (fundamentos).</dd></div>
+          <div><dt>CI/CD e automação</dt><dd>Azure DevOps Pipelines, Git, GitHub, Docker, Docker Compose, Bash, Python e SQL.</dd></div>
+          <div><dt>Infraestrutura e observabilidade</dt><dd>Linux, Apache, PHP-FPM, Grafana Cloud, Prometheus, Node Exporter, PostgreSQL Exporter e análise de logs.</dd></div>
+          <div><dt>Bancos de dados</dt><dd>PostgreSQL. Consultas, backup, restauração, monitoramento e manutenção.</dd></div>
+          <div><dt>Em desenvolvimento</dt><dd>Terraform para infraestrutura como código.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="container section-layout" id="certificacoes" aria-labelledby="certificacoes-titulo">
+      <h2 id="certificacoes-titulo">Certificações<br>e formação</h2>
+      <div>
+        <article class="certification">
+          <h3>AWS Certified Cloud Practitioner</h3>
+          <time datetime="2026">2026</time>
+        </article>
+        <dl class="technical-record education-record">
+          <div><dt>Ciência da Computação</dt><dd>CEUB. Conclusão prevista para 2026.</dd></div>
+          <div><dt>Cursos complementares</dt><dd>Docker e Git/GitHub na Alura.</dd></div>
+          <div><dt>Idiomas</dt><dd>Inglês intermediário.</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contato" class="site-footer" aria-labelledby="contato-titulo">
+    <div class="container">
+      <div class="footer-main">
+        <div>
+          <h2 id="contato-titulo">Vamos conversar?</h2>
+          <p>Oportunidades júnior em Cloud e DevOps.</p>
+        </div>
+        <a class="button" href="mailto:matheusnc2004@gmail.com">Enviar e-mail</a>
+      </div>
+      <div class="footer-bottom">
+        <p>Matheus Nere de Castro <span>Brasília, DF</span></p>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/matheus-castro-03a26a269">LinkedIn</a>
+          <a href="https://github.com/MatheusCastro2">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
