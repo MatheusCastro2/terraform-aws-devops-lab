@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfólio de Matheus Nere de Castro. Infraestrutura Cloud e DevOps, experiência com AWS e Linux, e o projeto Vigia.">
+  <meta name="description" content="Portfólio de Matheus Nere de Castro, com projetos de observabilidade em Grafana, Prometheus e PostgreSQL e experiência em Cloud e DevOps.">
   <title>Matheus Nere de Castro | Cloud &amp; DevOps</title>
   <script>
     try {
@@ -23,8 +23,8 @@
         <span>Matheus Castro</span>
       </a>
       <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#projetos">Projetos</a>
         <a href="#sobre">Sobre</a>
-        <a href="#projetos">Projeto</a>
         <a href="#habilidades">Habilidades</a>
         <a href="#certificacoes">Certificações</a>
         <a href="#contato">Contato</a>
@@ -42,7 +42,7 @@
         <h1 id="nome">Matheus Nere<br>de Castro</h1>
         <p>Infraestrutura Cloud &amp; DevOps com AWS, Linux e automação.</p>
         <div class="hero-actions">
-          <a class="button" href="#projetos">Conheça o Vigia</a>
+          <a class="button" href="#projetos">Explorar projetos <span aria-hidden="true">↓</span></a>
           <a class="text-link" href="#contato">Entre em contato</a>
         </div>
       </div>
@@ -71,6 +71,123 @@
       </figure>
     </section>
 
+    <section class="project-section" id="projetos" aria-labelledby="projeto-titulo">
+      <div class="container">
+        <div class="projects-heading">
+          <h2 id="projeto-titulo">Projetos em destaque</h2>
+          <p class="section-intro">Observabilidade para entender a saúde do banco, investigar consultas e acompanhar incidentes.</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card" id="saude-postgresql" aria-labelledby="saude-titulo">
+            <div class="project-copy">
+              <p class="project-category">Grafana · Monitoramento</p>
+              <h3 id="saude-titulo">Saúde do PostgreSQL</h3>
+              <p>Coleta automatizada de métricas para acompanhar disponibilidade, atividade e uso de recursos do banco.</p>
+            </div>
+
+            <figure class="project-console health-console">
+              <figcaption class="console-header">
+                <span>Coleta de métricas</span>
+                <span class="console-interval">A cada 30 s</span>
+              </figcaption>
+              <div class="health-body">
+                <div class="health-total">
+                  <strong>8</strong>
+                  <span>métricas coletadas</span>
+                </div>
+                <ul class="health-signals">
+                  <li>Disponibilidade</li>
+                  <li>Conexões ativas</li>
+                  <li>Locks em espera</li>
+                  <li>Cache hit</li>
+                </ul>
+              </div>
+              <ol class="pipeline" aria-label="Fluxo das métricas">
+                <li>PostgreSQL</li>
+                <li>Node Exporter</li>
+                <li>Prometheus</li>
+                <li>Grafana</li>
+              </ol>
+            </figure>
+
+            <details class="project-disclosure">
+              <summary><span>Como a coleta funciona</span></summary>
+              <dl class="case-notes">
+                <div><dt>Sinais monitorados</dt><dd>Disponibilidade, horário de início do processo, conexões ativas, sessões ociosas, locks em espera, taxa de acertos no cache, transações acumuladas e bytes temporários.</dd></div>
+                <div><dt>Automação e entrega</dt><dd>Um timer do systemd dispara o coletor Bash e SQL a cada 30 segundos. O script grava em um arquivo temporário antes de substituir o arquivo .prom lido pelo Node Exporter. O Prometheus coleta as séries para visualização no Grafana.</dd></div>
+                <div><dt>Validação da coleta</dt><dd>O roteiro confere a atualização do arquivo, a exposição das séries, o indicador de erro do coletor e o acesso do Prometheus central.</dd></div>
+              </dl>
+            </details>
+          </article>
+
+          <article class="project-card query-card" id="desempenho-postgresql" aria-labelledby="consultas-titulo">
+            <div class="project-copy">
+              <p class="project-category">Grafana · Desempenho</p>
+              <h3 id="consultas-titulo">Performance de consultas SQL</h3>
+              <p>Dois rankings para investigar quais consultas rodam mais e quais acumulam mais tempo de execução.</p>
+            </div>
+
+            <fieldset class="project-console query-console">
+              <legend class="visually-hidden">Ranking ilustrativo de consultas</legend>
+              <div class="console-header">
+                <span>Ranking · dados de exemplo</span>
+                <span class="console-interval">Coleta a cada 60 s</span>
+              </div>
+              <div class="query-demo">
+                <input class="visually-hidden" id="ranking-chamadas" name="ranking-sql" type="radio" checked>
+                <input class="visually-hidden" id="ranking-tempo" name="ranking-sql" type="radio">
+                <div class="ranking-options">
+                  <label for="ranking-chamadas">Por chamadas</label>
+                  <label for="ranking-tempo">Por tempo total</label>
+                </div>
+                <ol class="ranking ranking-calls" aria-label="Consultas por número de chamadas">
+                  <li><span>Consulta A</span><strong>1.240 chamadas</strong></li>
+                  <li><span>Consulta B</span><strong>310 chamadas</strong></li>
+                  <li><span>Consulta C</span><strong>85 chamadas</strong></li>
+                </ol>
+                <ol class="ranking ranking-time" aria-label="Consultas por tempo total de execução">
+                  <li><span>Consulta C</span><strong>285 s</strong></li>
+                  <li><span>Consulta B</span><strong>143 s</strong></li>
+                  <li><span>Consulta A</span><strong>52 s</strong></li>
+                </ol>
+              </div>
+            </fieldset>
+
+            <details class="project-disclosure">
+              <summary><span>Como o ranking é gerado</span></summary>
+              <dl class="case-notes">
+                <div><dt>Origem dos dados</dt><dd>O coletor lê as estatísticas de pg_stat_statements e exporta contadores acumulados de chamadas e de segundos de execução por consulta.</dd></div>
+                <div><dt>Limite da coleta</dt><dd>Por padrão, seleciona as 20 primeiras consultas por chamadas e as 20 primeiras por tempo total. A união dos rankings evita exportar duas vezes uma consulta presente em ambos.</dd></div>
+                <div><dt>Automação e validação</dt><dd>Um timer do systemd executa a coleta a cada minuto. O Node Exporter lê o arquivo .prom e expõe as métricas para o Prometheus. Um indicador sinaliza quando a conexão ou a extensão está indisponível.</dd></div>
+              </dl>
+            </details>
+          </article>
+
+          <article class="project-card vigia-card" id="vigia" aria-labelledby="vigia-titulo">
+            <div class="project-copy">
+              <p class="project-category">Python · Diagnóstico</p>
+              <h3 id="vigia-titulo">Vigia</h3>
+              <p>Plataforma de observabilidade que consulta servidores por SSH e usa IA para auxiliar o diagnóstico de incidentes.</p>
+            </div>
+            <dl class="vigia-facts">
+              <div><dt>Escopo</dt><dd>16 servidores</dd></div>
+              <div><dt>Coleta</dt><dd>SSH sem agentes</dd></div>
+              <div><dt>Validação</dt><dd>1 semana de uso interno</dd></div>
+            </dl>
+            <details class="project-disclosure">
+              <summary><span>Arquitetura e validação</span></summary>
+              <dl class="case-notes">
+                <div><dt>Coleta assíncrona</dt><dd>Aplicação em Python com FastAPI, asyncio e AsyncSSH para consultar servidores Linux e instâncias PostgreSQL.</dd></div>
+                <div><dt>Operação</dt><dd>Regras de alerta, histórico de incidentes e painel em tempo real via WebSocket. O diagnóstico assistido integra a API da OpenAI com tratamento de dados sensíveis.</dd></div>
+                <div><dt>Validação</dt><dd>O projeto incluiu testes automatizados e rodou internamente por uma semana. O uso foi suspenso pelo custo das chamadas à API.</dd></div>
+              </dl>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section-band" id="sobre" aria-labelledby="sobre-titulo">
       <div class="section-layout container">
         <h2 id="sobre-titulo">Sobre mim</h2>
@@ -94,22 +211,6 @@
       </div>
     </section>
 
-    <section class="container section-layout" id="projetos" aria-labelledby="projeto-titulo">
-      <div>
-        <h2 id="projeto-titulo">Vigia</h2>
-        <p class="section-intro project-intro">Diagnóstico assistido por IA.</p>
-      </div>
-      <div class="project-detail">
-        <p class="section-intro">Aplicação Python para consultar servidores Linux e instâncias PostgreSQL via SSH.</p>
-        <dl class="technical-record">
-          <div><dt>Coleta assíncrona</dt><dd>FastAPI, asyncio e AsyncSSH</dd></div>
-          <div><dt>Operação</dt><dd>Alertas, histórico de incidentes e painel WebSocket</dd></div>
-          <div><dt>Diagnóstico</dt><dd>API da OpenAI com tratamento de dados sensíveis</dd></div>
-        </dl>
-        <p class="record-meta">Uso interno por uma semana, suspenso pelo custo da API.</p>
-      </div>
-    </section>
-
     <section class="section-band" id="habilidades" aria-labelledby="habilidades-titulo">
       <div class="section-layout container">
         <h2 id="habilidades-titulo">Habilidades</h2>
@@ -127,8 +228,14 @@
       <h2 id="certificacoes-titulo">Certificações<br>e formação</h2>
       <div>
         <article class="certification">
-          <h3>AWS Certified Cloud Practitioner</h3>
-          <time datetime="2026">2026</time>
+          <div class="certification-badge">
+            <img src="assets/aws-cloud-practitioner.png" alt="" width="451" height="449">
+          </div>
+          <div class="certification-copy">
+            <p class="certification-issuer">Amazon Web Services</p>
+            <h3>AWS Certified Cloud Practitioner</h3>
+            <p>Emitida em <time datetime="2026">2026</time></p>
+          </div>
         </article>
         <dl class="technical-record education-record">
           <div><dt>Ciência da Computação</dt><dd>CEUB. Conclusão prevista para 2026.</dd></div>
