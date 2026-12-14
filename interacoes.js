@@ -23,8 +23,8 @@ const areas = [
     id: 'observabilidade',
     label: 'Observabilidade',
     title: 'Métricas, logs e alertas',
-    description: 'Monitoramento da saúde do PostgreSQL e investigação de consultas e incidentes.',
-    tools: [['grafana', 'Grafana'], ['prometheus', 'Prometheus'], ['postgresql', 'PostgreSQL']],
+    description: 'Monitoramento de servidores e PostgreSQL, com métricas de recursos e desempenho de consultas.',
+    tools: [['grafana', 'Grafana'], ['zabbix', 'Zabbix'], ['prometheus', 'Prometheus'], ['postgresql', 'PostgreSQL']],
     href: '#projetos',
     linkText: 'Ver projetos',
   },
@@ -105,7 +105,7 @@ function PipelineExplorer() {
   const [stage, setStage] = useState(stages[0]);
 
   return createElement('div', { className: 'pipeline-explorer' },
-    createElement('ol', { className: 'pipeline', 'aria-label': 'Fluxo das métricas' },
+    createElement('ol', { className: 'pipeline', 'aria-label': 'Fluxo das métricas do PostgreSQL' },
       stages.map(option => createElement('li', { key: option.id },
         createElement(OptionButton, {
           option,

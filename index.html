@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfólio de Matheus Nere de Castro, com projetos de observabilidade em Grafana, Prometheus e PostgreSQL e experiência em Cloud e DevOps.">
+  <meta name="description" content="Portfólio de Matheus Nere de Castro, com projetos de monitoramento de servidores e automação comercial com RPA e experiência em Cloud e DevOps.">
   <title>Matheus Nere de Castro | Cloud &amp; DevOps</title>
   <script>
     try {
@@ -20,7 +20,6 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#inicio" aria-label="Matheus Castro, início">
-        <span class="brand-mark" aria-hidden="true">MC</span>
         <span>Matheus Castro</span>
       </a>
       <nav class="main-nav" aria-label="Navegação principal">
@@ -70,116 +69,107 @@
       <div class="container">
         <div class="projects-heading">
           <h2 id="projeto-titulo">Projetos em destaque</h2>
-          <p class="section-intro">Observabilidade para entender a saúde do banco, investigar consultas e acompanhar incidentes.</p>
         </div>
 
         <div class="project-grid">
-          <article class="project-card" id="saude-postgresql" aria-labelledby="saude-titulo">
+          <article class="project-card monitoring-card" id="monitoramento-servidores" aria-labelledby="monitoramento-titulo">
             <div class="project-copy">
-              <p class="project-category">Grafana · Monitoramento</p>
-              <h3 id="saude-titulo">Saúde do PostgreSQL</h3>
-              <p>Coleta automatizada de métricas para acompanhar disponibilidade, atividade e uso de recursos do banco.</p>
+              <p class="project-category">Grafana · Zabbix · Prometheus · Node Exporter</p>
+              <h3 id="monitoramento-titulo">Monitoramento de servidores</h3>
+              <p>Visualização no Grafana das métricas de servidores e bancos PostgreSQL. O Zabbix fornece os indicadores de infraestrutura, enquanto coletores com Node Exporter e Prometheus acompanham a saúde do banco e o desempenho das consultas SQL.</p>
             </div>
 
-            <figure class="project-console health-console">
-              <figcaption class="console-header">
-                <span>Coleta de métricas</span>
-                <span class="console-interval">A cada 30 s</span>
-              </figcaption>
-              <div class="health-body">
-                <div class="health-total">
-                  <strong>8</strong>
-                  <span>métricas coletadas</span>
-                </div>
-                <ul class="health-signals">
-                  <li>Disponibilidade</li>
-                  <li>Conexões ativas</li>
-                  <li>Locks em espera</li>
-                  <li>Cache hit</li>
+            <div class="monitoring-panels">
+              <figure class="project-console">
+                <figcaption class="console-header">
+                  <span>Recursos dos servidores</span>
+                  <span class="console-interval">Zabbix → Grafana</span>
+                </figcaption>
+                <ul class="health-signals server-signals">
+                  <li>Disco</li>
+                  <li>Memória</li>
+                  <li>Processador</li>
+                  <li>Load average</li>
                 </ul>
-              </div>
-              <div id="pipeline-explorer">
-                <ol class="pipeline" aria-label="Fluxo das métricas">
-                  <li>PostgreSQL</li>
-                  <li>Node Exporter</li>
-                  <li>Prometheus</li>
+                <ol class="pipeline" aria-label="Fluxo das métricas dos servidores">
+                  <li>Servidores</li>
+                  <li>Zabbix</li>
                   <li>Grafana</li>
                 </ol>
-              </div>
+              </figure>
+
+              <figure class="project-console health-console">
+                <figcaption class="console-header">
+                  <span>Saúde do PostgreSQL</span>
+                  <span class="console-interval">Coleta a cada 30 s</span>
+                </figcaption>
+                <div class="health-body">
+                  <div class="health-total">
+                    <strong>8</strong>
+                    <span>métricas do banco</span>
+                  </div>
+                  <ul class="health-signals">
+                    <li>Disponibilidade</li>
+                    <li>Conexões ativas</li>
+                    <li>Locks em espera</li>
+                    <li>Cache hit</li>
+                  </ul>
+                </div>
+                <div id="pipeline-explorer">
+                  <ol class="pipeline" aria-label="Fluxo das métricas do PostgreSQL">
+                    <li>PostgreSQL</li>
+                    <li>Node Exporter</li>
+                    <li>Prometheus</li>
+                    <li>Grafana</li>
+                  </ol>
+                </div>
+              </figure>
+            </div>
+
+            <details class="project-disclosure">
+              <summary><span>Como o monitoramento funciona</span></summary>
+              <dl class="case-notes">
+                <div><dt>Infraestrutura com Zabbix</dt><dd>O Zabbix monitora disco, memória, processador e load average dos servidores. Esses indicadores são visualizados em dashboards no Grafana.</dd></div>
+                <div><dt>Saúde do PostgreSQL</dt><dd>Um timer do systemd dispara o coletor Bash e SQL a cada 30 segundos. São coletados disponibilidade, horário de início do processo, conexões ativas, sessões ociosas, locks em espera, taxa de acertos no cache, transações acumuladas e bytes temporários.</dd></div>
+                <div><dt>Desempenho das consultas SQL</dt><dd>A cada minuto, um coletor consulta pg_stat_statements e seleciona as 20 primeiras consultas por chamadas e as 20 primeiras por tempo total de execução. A união dos rankings evita duplicações e permite investigar as consultas no Grafana.</dd></div>
+                <div><dt>Entrega das métricas do banco</dt><dd>Os coletores gravam arquivos .prom, lidos pelo Node Exporter e coletados pelo Prometheus para visualização no Grafana. A escrita usa um arquivo temporário antes de substituir o arquivo final.</dd></div>
+                <div><dt>Validação da coleta</dt><dd>O roteiro confere a atualização dos arquivos, a exposição das séries, os indicadores de erro dos coletores e o acesso do Prometheus central.</dd></div>
+              </dl>
+            </details>
+          </article>
+          <article class="project-card rpa-card" id="automacao-comercial" aria-labelledby="rpa-titulo">
+            <div class="project-copy">
+              <p class="project-category">TypeScript · Node.js · Playwright · Docker</p>
+              <h3 id="rpa-titulo">Automação Comercial com RPA</h3>
+              <p class="project-tagline">Do cadastro ao faturamento, com menos trabalho manual.</p>
+              <p>Projeto de automação que conecta sistemas corporativos e executa etapas da operação comercial: cadastro de clientes, configuração de serviços, envio de contratos para aceite e faturamento.</p>
+              <p>Desenvolvido com TypeScript, Node.js, Playwright e Docker, o robô interage com interfaces web, valida os dados antes da execução e acompanha cada etapa para identificar falhas.</p>
+            </div>
+
+            <figure class="project-console rpa-console">
+              <figcaption class="console-header">
+                <span>Fluxo da operação comercial</span>
+                <span class="console-interval">RPA</span>
+              </figcaption>
+              <ol class="rpa-steps">
+                <li><strong>Cadastro de clientes</strong><span>Conferência e preenchimento dos dados.</span></li>
+                <li><strong>Configuração de serviços</strong><span>Execução nos sistemas corporativos.</span></li>
+                <li><strong>Envio de contratos</strong><span>Encaminhamento para aceite.</span></li>
+                <li><strong>Faturamento</strong><span>Conferência dos dados e valores.</span></li>
+              </ol>
             </figure>
 
             <details class="project-disclosure">
-              <summary><span>Como a coleta funciona</span></summary>
-              <dl class="case-notes">
-                <div><dt>Sinais monitorados</dt><dd>Disponibilidade, horário de início do processo, conexões ativas, sessões ociosas, locks em espera, taxa de acertos no cache, transações acumuladas e bytes temporários.</dd></div>
-                <div><dt>Automação e entrega</dt><dd>Um timer do systemd dispara o coletor Bash e SQL a cada 30 segundos. O script grava em um arquivo temporário antes de substituir o arquivo .prom lido pelo Node Exporter. O Prometheus coleta as séries para visualização no Grafana.</dd></div>
-                <div><dt>Validação da coleta</dt><dd>O roteiro confere a atualização do arquivo, a exposição das séries, o indicador de erro do coletor e o acesso do Prometheus central.</dd></div>
-              </dl>
+              <summary><span>Principais destaques</span></summary>
+              <ul class="ruled-list rpa-highlights">
+                <li>Automação de processos entre diferentes sistemas.</li>
+                <li>Tratamento de formulários dinâmicos e carregamentos assíncronos.</li>
+                <li>Conferência de dados e valores durante a execução.</li>
+                <li>Testes automatizados dos principais fluxos e ambiente conteinerizado.</li>
+              </ul>
             </details>
-          </article>
 
-          <article class="project-card query-card" id="desempenho-postgresql" aria-labelledby="consultas-titulo">
-            <div class="project-copy">
-              <p class="project-category">Grafana · Desempenho</p>
-              <h3 id="consultas-titulo">Performance de consultas SQL</h3>
-              <p>Dois rankings para investigar quais consultas rodam mais e quais acumulam mais tempo de execução.</p>
-            </div>
-
-            <fieldset class="project-console query-console">
-              <legend class="visually-hidden">Ranking ilustrativo de consultas</legend>
-              <div class="console-header">
-                <span>Ranking · dados de exemplo</span>
-                <span class="console-interval">Coleta a cada 60 s</span>
-              </div>
-              <div class="query-demo">
-                <input class="visually-hidden" id="ranking-chamadas" name="ranking-sql" type="radio" checked>
-                <input class="visually-hidden" id="ranking-tempo" name="ranking-sql" type="radio">
-                <div class="ranking-options">
-                  <label for="ranking-chamadas">Por chamadas</label>
-                  <label for="ranking-tempo">Por tempo total</label>
-                </div>
-                <ol class="ranking ranking-calls" aria-label="Consultas por número de chamadas">
-                  <li><span>Consulta A</span><strong>1.240 chamadas</strong></li>
-                  <li><span>Consulta B</span><strong>310 chamadas</strong></li>
-                  <li><span>Consulta C</span><strong>85 chamadas</strong></li>
-                </ol>
-                <ol class="ranking ranking-time" aria-label="Consultas por tempo total de execução">
-                  <li><span>Consulta C</span><strong>285 s</strong></li>
-                  <li><span>Consulta B</span><strong>143 s</strong></li>
-                  <li><span>Consulta A</span><strong>52 s</strong></li>
-                </ol>
-              </div>
-            </fieldset>
-
-            <details class="project-disclosure">
-              <summary><span>Como o ranking é gerado</span></summary>
-              <dl class="case-notes">
-                <div><dt>Origem dos dados</dt><dd>O coletor lê as estatísticas de pg_stat_statements e exporta contadores acumulados de chamadas e de segundos de execução por consulta.</dd></div>
-                <div><dt>Limite da coleta</dt><dd>Por padrão, seleciona as 20 primeiras consultas por chamadas e as 20 primeiras por tempo total. A união dos rankings evita exportar duas vezes uma consulta presente em ambos.</dd></div>
-                <div><dt>Automação e validação</dt><dd>Um timer do systemd executa a coleta a cada minuto. O Node Exporter lê o arquivo .prom e expõe as métricas para o Prometheus. Um indicador sinaliza quando a conexão ou a extensão está indisponível.</dd></div>
-              </dl>
-            </details>
-          </article>
-
-          <article class="project-card vigia-card" id="vigia" aria-labelledby="vigia-titulo">
-            <div class="project-copy">
-              <p class="project-category">Python · Diagnóstico</p>
-              <h3 id="vigia-titulo">Vigia</h3>
-              <p>Plataforma de observabilidade que consulta servidores por SSH e usa IA para auxiliar o diagnóstico de incidentes.</p>
-            </div>
-            <dl class="vigia-facts">
-              <div><dt>Escopo</dt><dd>16 servidores</dd></div>
-              <div><dt>Coleta</dt><dd>SSH sem agentes</dd></div>
-              <div><dt>Validação</dt><dd>1 semana de uso interno</dd></div>
-            </dl>
-            <details class="project-disclosure">
-              <summary><span>Arquitetura e validação</span></summary>
-              <dl class="case-notes">
-                <div><dt>Coleta assíncrona</dt><dd>Aplicação em Python com FastAPI, asyncio e AsyncSSH para consultar servidores Linux e instâncias PostgreSQL.</dd></div>
-                <div><dt>Operação</dt><dd>Regras de alerta, histórico de incidentes e painel em tempo real via WebSocket. O diagnóstico assistido integra a API da OpenAI com tratamento de dados sensíveis.</dd></div>
-                <div><dt>Validação</dt><dd>O projeto incluiu testes automatizados e rodou internamente por uma semana. O uso foi suspenso pelo custo das chamadas à API.</dd></div>
-              </dl>
-            </details>
+            <p class="project-value"><strong>Valor para o negócio</strong>Redução de tarefas repetitivas e do risco de erros de digitação, padronização dos processos e mais tempo para a equipe se dedicar aos clientes.</p>
           </article>
         </div>
       </div>
@@ -189,7 +179,9 @@
       <div class="section-layout container">
         <h2 id="sobre-titulo">Sobre mim</h2>
         <div class="about-content">
-          <p class="section-intro">Sou graduando em Ciência da Computação no CEUB. Trabalho com infraestrutura em produção e busco uma vaga júnior em Cloud ou DevOps.</p>
+          <p class="section-intro">Gosto de entender o que acontece por trás dos sistemas e transformar tarefas repetitivas em automações. Sou graduando em Ciência da Computação no CEUB e trabalho com infraestrutura em produção, conectando Cloud, observabilidade e desenvolvimento no dia a dia.</p>
+          <p class="about-description">Minha rotina passa pela operação de servidores Linux e recursos na AWS, como EC2, S3 e Route 53. Acompanho disco, memória, processador e load average com Zabbix e Grafana, além da saúde do PostgreSQL e do desempenho de consultas com Node Exporter e Prometheus. Investigar logs e métricas faz parte do caminho para entender falhas e manter a operação funcionando.</p>
+          <p class="about-description">Na automação, uso Bash, SQL e Azure DevOps Pipelines em rotinas de clonagem, anonimização e restauração de bancos PostgreSQL. Também desenvolvo RPA com TypeScript, Node.js e Playwright, conectando sistemas comerciais do cadastro ao faturamento, com validações, testes e Docker. O que me motiva é ver esse trabalho liberar tempo da equipe e tornar os processos mais confiáveis. Busco uma oportunidade júnior em Cloud ou DevOps para continuar construindo soluções assim.</p>
           <article class="experience">
             <div class="record-head">
               <div>
@@ -201,7 +193,7 @@
             <ul class="ruled-list">
               <li>Servidores Linux, análise de logs e operação de EC2, S3 e Route 53.</li>
               <li>Pipelines para clonar, anonimizar e restaurar bases PostgreSQL.</li>
-              <li>Alertas com Grafana Cloud e Prometheus. Automação com Bash e SQL.</li>
+              <li>Monitoramento com Zabbix, Grafana Cloud e Prometheus. Automação com Bash e SQL.</li>
             </ul>
           </article>
         </div>
@@ -247,6 +239,7 @@
                 <li><img class="tech-icon" src="assets/tecnologias/linux.svg" alt="" width="18" height="18">Linux</li>
                 <li><img class="tech-icon" src="assets/tecnologias/apache.svg" alt="" width="18" height="18">Apache</li>
                 <li><img class="tech-icon" src="assets/tecnologias/php.svg" alt="" width="18" height="18">PHP-FPM</li>
+                <li><img class="tech-icon" src="assets/tecnologias/zabbix.svg" alt="" width="18" height="18">Zabbix</li>
                 <li><img class="tech-icon" src="assets/tecnologias/grafana.svg" alt="" width="18" height="18">Grafana Cloud</li>
                 <li><img class="tech-icon" src="assets/tecnologias/prometheus.svg" alt="" width="18" height="18">Prometheus</li>
                 <li><img class="tech-icon" src="assets/tecnologias/prometheus.svg" alt="" width="18" height="18">Node Exporter</li>
@@ -290,7 +283,7 @@
           </div>
         </article>
         <dl class="technical-record education-record">
-          <div><dt>Ciência da Computação</dt><dd>CEUB. Conclusão prevista para 2026.</dd></div>
+          <div><dt>Ciência da Computação</dt><dd>CEUB. Conclusão prevista para meados de <time datetime="2027">2027</time>.</dd></div>
           <div><dt>Cursos complementares</dt><dd>Docker e Git/GitHub na Alura.</dd></div>
           <div><dt>Idiomas</dt><dd>Inglês intermediário.</dd></div>
         </dl>
@@ -302,17 +295,21 @@
     <div class="container">
       <div class="footer-main">
         <div>
-          <h2 id="contato-titulo">Vamos conversar?</h2>
+          <h2 id="contato-titulo">Vamos nos conectar?</h2>
           <p>Oportunidades júnior em Cloud e DevOps.</p>
         </div>
-        <a class="button" href="mailto:matheusnc2004@gmail.com">Enviar e-mail</a>
+        <div class="contact-actions" role="group" aria-label="Formas de contato">
+          <a class="button" href="mailto:matheusnc2004@gmail.com">Enviar e-mail</a>
+          <a class="button contact-social" href="https://www.linkedin.com/in/matheus-castro-03a26a269">
+            <img class="tech-icon" src="assets/tecnologias/linkedin.svg" alt="" width="22" height="22">LinkedIn
+          </a>
+          <a class="button contact-social" href="https://github.com/MatheusCastro2">
+            <img class="tech-icon" src="assets/tecnologias/github.svg" alt="" width="22" height="22">GitHub
+          </a>
+        </div>
       </div>
       <div class="footer-bottom">
         <p>Matheus Nere de Castro <span>Brasília, DF</span></p>
-        <div class="socials">
-          <a href="https://www.linkedin.com/in/matheus-castro-03a26a269">LinkedIn</a>
-          <a href="https://github.com/MatheusCastro2">GitHub</a>
-        </div>
       </div>
     </div>
   </footer>
